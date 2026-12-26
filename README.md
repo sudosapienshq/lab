@@ -15,3 +15,7 @@ Then ask: "Create a postcard of the Sun Temple in Konark in the Engraved Heritag
 Or try “Create a Paper Cut Overlay postcard of Oia, Santorini. Layer vintage photographic cutouts of the blue domes and the Aegean Sea. Hand-letter ‘Santorini, Greece’ in ivory on the water.”
 
 See what it makes at [sudosapiens.com/postcards](https://sudosapiens.com/postcards).
+
+## License
+
+[MIT](LICENSE)
