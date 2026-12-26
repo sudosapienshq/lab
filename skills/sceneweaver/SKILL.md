@@ -1,7 +1,8 @@
 ---
 name: sceneweaver
-description: Create vertical 3D voxel animations, looping music visuals and cinematic Instagram reels. Direct each line by its meaning and build lyrics into the physical world of the song. Use for miniature worlds, animated Hindi or English typography, a pixel-art night drive on a turntable, a moving-camera travel sequence, or Storyworld character-led lyric films with numbered storyboards, City and Sky settings and word-by-word acting cues. Supports silent edits, needle-drop sound effects, reference reels and music the user adds later in Instagram.
+description: Create vertical 3D voxel animations, looping music visuals and cinematic Instagram reels. Direct each line by meaning and build lyrics into the song's physical world. Make miniature worlds, Hindi or English animated typography, pixel-art turntable night drives, moving-camera travel or Storyworld character-led lyric films with numbered storyboards, City and Sky settings and word-by-word acting cues. Supports silent edits, needle-drop effects, reference reels and music added later in Instagram.
 ---
+
 
 # Sceneweaver
 
