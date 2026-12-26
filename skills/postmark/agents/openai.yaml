@@ -1,0 +1,13 @@
+interface:
+  display_name: Postmark
+  short_description: Create collectible vintage travel postcards
+  default_prompt: Use $postmark to create a vintage postcard of a real place.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
