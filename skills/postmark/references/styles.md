@@ -10,6 +10,7 @@ Use one intentional style per postcard. Keep the shared caption hierarchy from S
 | Artisan Block Print | Regional architecture, rural scenes, crafts | Carved shapes, flat color and irregular ink |
 | Watercolour Travel Sketch | Scenic landscapes, quiet towns, gardens | Airy brushwork, pencil and restrained washes |
 | Mid-Century Scenic | Coastlines, transport, cities, bold silhouettes | Graphic screenprint, simplified color planes |
+| Paper Cut Overlay | Mountain lakes, skylines, arches, coastlines | Hand-cut foreground silhouettes frame a printed view with shallow paper shadows |
 | Photo & Print Collage (opt-in only) | Photo-to-art editorial transformations | Torn cream strip and matching small block-print vignette |
 
 ## Engraved Heritage
@@ -35,6 +36,16 @@ Use lightly penciled architectural structure, restrained ink outlines, transluce
 ## Mid-Century Scenic
 
 Use original scenic screenprint compositions, four to six spot-color layers, dynamic but accurate silhouettes and gently misregistered ink. Simplify landscape into clean graphic shapes, not a flat generic city icon. Keep the place much more prominent than type; use a modest humanist sans or period Roman serif in the bottom caption. No huge retro title text, commercial travel slogan, fake railway insignia, or faux stamps. Example subjects: Marine Drive, Goa, desert landscapes.
+
+## Paper Cut Overlay
+
+Build a single full-bleed view from three to five sheets of matte, dyed paper. Use the reference view or supplied photo as the base. Preserve its perspective and keep the landmark’s defining silhouette visible. Trace real contours such as a shoreline, a rooftop or an overhanging branch to shape the foreground overlays. Let openings between cut shapes reveal the scene beneath.
+
+Choose a few colours from the place itself. Show fine paper fibres, crisp hand-cut edges with slight irregularities and narrow contact shadows cast in one direction. Keep the depth to a few sheets of paper. Avoid thick bevels, floating stickers, torn strips and boxed vignettes.
+
+Plan the inscription before cutting the layers. Print the short place name in restrained vintage hand lettering on a quiet area of sky, water or foreground paper. Follow a nearby contour and use a contrasting ink from the scene. Keep every letter on the same sheet, clear of seams and shadows. Omit the caption strip. Check the landmark and lettering at phone size.
+
+Example — Mount Fuji from Lake Kawaguchiko. Cut vermilion maple leaves into the upper corner over a peach sky, leave the snow line unbroken and layer a dark wooded shore over blue water. Letter “Mount Fuji, Japan” in indigo in the opening beneath the branch.
 
 ## Photo & Print Collage (opt-in only)
 
