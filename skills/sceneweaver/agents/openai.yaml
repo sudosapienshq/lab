@@ -1,0 +1,14 @@
+interface:
+  display_name: Sceneweaver
+  short_description: Make cinematic 3D voxel reels for Instagram music
+  default_prompt: Use $sceneweaver to make a silent looping reel in the hills with a moving
+    camera and Hindi lettering for Instagram music.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
