@@ -1,4 +1,4 @@
-"""Raahi Storyworld. Render a numbered board or a silent film from the same shot list."""
+"""Sceneweaver Storyworld. Render a numbered board or a silent film from the same shot list."""
 
 import argparse, json, subprocess
 from pathlib import Path

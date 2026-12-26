@@ -1,9 +1,9 @@
 ---
-name: raahi
+name: sceneweaver
 description: Create vertical 3D voxel animations, looping music visuals and cinematic Instagram reels. Direct each line by its meaning and build lyrics into the physical world of the song. Use for miniature worlds, animated Hindi or English typography, a pixel-art night drive on a turntable, a moving-camera travel sequence, or Storyworld character-led lyric films with numbered storyboards, City and Sky settings and word-by-word acting cues. Supports silent edits, needle-drop sound effects, reference reels and music the user adds later in Instagram.
 ---
 
-# Raahi
+# Sceneweaver
 
 Direct and render an original short film that works with the sound off. Deliver a video when asked to make one. For ideas, options or a storyboard only, stop at the requested stage.
 

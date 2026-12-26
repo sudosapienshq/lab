@@ -1,6 +1,6 @@
 # Direct a lyric film
 
-Use this for every Raahi lyric request. Keep the meaning test for text-free song visuals too. Never invent lyrics when the user only wants imagery.
+Use this for every Sceneweaver lyric request. Keep the meaning test for text-free song visuals too. Never invent lyrics when the user only wants imagery.
 
 ## Start with a story
 

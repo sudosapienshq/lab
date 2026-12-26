@@ -1,4 +1,4 @@
-"""Raahi • Sanctuary Turntable. Full-frame 3D miniature, loop with optional stylus foley."""
+"""Sceneweaver • Sanctuary Turntable. Full-frame 3D miniature, loop with optional stylus foley."""
 
 import argparse, subprocess
 from pathlib import Path

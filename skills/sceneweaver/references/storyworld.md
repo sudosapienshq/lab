@@ -8,7 +8,7 @@ The City reference covers 15 board panels in 47 seconds. An early pullback chang
 
 The Sky reference covers 18 panels in 74.4 seconds. The set can change from line to line. At roughly 12–16 seconds climbing gives way to a shared seat. Around 53–61 seconds flight gives way to solitude. Returning to the same shape with a person missing carries the meaning. Use a consistent cast, motif and light direction across impossible spaces. For a new story invent a different visual metaphor.
 
-The templates separate sets, cast, time-based acting, lens moves and word cues. City uses continuous tracks. Sky isolates sets and directs individual scenes. Reuse these principles in Raahi. Do not import the reference songs, actors, lettering, frames, or shot sequence. Neither example dictates song choice, duration, or palette.
+The templates separate sets, cast, time-based acting, lens moves and word cues. City uses continuous tracks. Sky isolates sets and directs individual scenes. Reuse these principles in Sceneweaver. Do not import the reference songs, actors, lettering, frames, or shot sequence. Neither example dictates song choice, duration, or palette.
 
 ## Plan, then animate
 

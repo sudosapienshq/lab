@@ -1,4 +1,4 @@
-"""Raahi. Render a looping circular railway in world space, with one tracking camera."""
+"""Sceneweaver. Render a looping circular railway in world space, with one tracking camera."""
 
 import argparse, subprocess
 from pathlib import Path
