@@ -13,3 +13,7 @@ npx skills add sudosapienshq/skills --skill postmark
 Then ask: "Create a postcard of the Sun Temple in Konark in the Engraved Heritage style."
 
 See what it makes at [sudosapiens.com/postcards](https://sudosapiens.com/postcards).
+
+## License
+
+[MIT](LICENSE)
