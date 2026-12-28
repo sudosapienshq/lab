@@ -16,6 +16,18 @@ Or try “Create a Paper Cut Overlay postcard of Oia, Santorini. Layer vintage p
 
 See what it makes at [sudosapiens.com/postcards](https://sudosapiens.com/postcards).
 
+## Sceneweaver
+
+Turns a song into a short vertical film set in a tiny 3D world. It makes the film on your computer, so you need Python 3.10 or later and FFmpeg. The film has no music: add the song in Instagram.
+
+```sh
+npx skills add sudosapienshq/skills --skill sceneweaver
+```
+
+Then ask: "Make a silent night drive film on a turntable, 20 seconds long."
+
+See what it makes at [sudosapiens.com/skills](https://sudosapiens.com/skills).
+
 ## License
 
 [MIT](LICENSE)
