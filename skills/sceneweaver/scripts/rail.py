@@ -1,6 +1,6 @@
 """Sceneweaver. Render a looping circular railway in world space, with one tracking camera."""
 
-import argparse, subprocess
+import argparse, subprocess, sys
 from pathlib import Path
 from PIL import ImageFont, features
 
@@ -25,7 +25,8 @@ from functools import lru_cache
 cv2.setNumThreads(2)
 W = opt.width
 H = W * 16 // 9
-c = gl.create_standalone_context(backend="egl")
+# Linux renders without a display through EGL. macOS and Windows have no EGL, so they use the native context.
+c = gl.create_standalone_context(**({"backend": "egl"} if sys.platform == "linux" else {}))
 f = c.simple_framebuffer((W, H), components=3)
 f.use()
 sky = c.program(

@@ -1,6 +1,6 @@
 """Sceneweaver • Sanctuary Turntable. Full-frame 3D miniature, loop with optional stylus foley."""
 
-import argparse, subprocess
+import argparse, subprocess, sys
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -22,7 +22,8 @@ from functools import lru_cache
 cv2.setNumThreads(2)
 W = opt.width
 H = W * 16 // 9
-c = gl.create_standalone_context(backend="egl")
+# Linux renders without a display through EGL. macOS and Windows have no EGL, so they use the native context.
+c = gl.create_standalone_context(**({"backend": "egl"} if sys.platform == "linux" else {}))
 f = c.simple_framebuffer((W, H), components=4)
 f.use()
 prog = c.program(

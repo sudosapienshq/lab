@@ -20,11 +20,11 @@ Make these decisions before rendering. Use a short working note. Do not make the
 
 ## Set up
 
-Use Python 3.10+, FFmpeg with libx264, ffprobe, and an OpenGL 3.3 EGL context. Linux Mesa software rendering works. Night drive uses Pillow and a monospace font selected with fontconfig. The railway uses fontconfig and Noto Sans Devanagari Bold, or pass --font with a valid font file. Use Pillow with RAQM for Hindi. Check installed dependencies before installing missing packages in a project environment.
+Use Python 3.10+, FFmpeg with libx264, ffprobe, and OpenGL 3.3. Linux uses an EGL context, and Mesa software rendering works. macOS and Windows use the native context. Night drive uses Pillow and a monospace font selected with fontconfig. The railway uses fontconfig and Noto Sans Devanagari Bold, or pass --font with a valid font file. Use Pillow with RAQM for Hindi. Check installed dependencies before installing missing packages in a project environment.
 
 ```sh
 python -m pip install numpy moderngl opencv-python-headless Pillow
-python -c "import moderngl; print(moderngl.create_standalone_context(backend='egl').version_code)"
+python -c "import moderngl, sys; print(moderngl.create_standalone_context(**({'backend': 'egl'} if sys.platform == 'linux' else {})).version_code)"
 ```
 
 Set R to the absolute directory containing this skill's SKILL.md. Work in a fresh output directory. Choose one route. Use new file names on each pass. Widths must be multiples of 18. For Storyworld use the separate Storyworld guide, with 60 fps for acted lyrics and 30 fps for simple blocking. For railway and turntable, duration is rounded to the nearest frame at 24 fps. Default to 54 seconds for vinyl and 18 seconds for rail. Both accept 8–60 seconds.
