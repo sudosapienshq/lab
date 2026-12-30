@@ -1,6 +1,12 @@
-# Skills by Sudo Sapiens
+# The lab
 
-Skills for AI assistants, from [sudosapiens.com](https://sudosapiens.com).
+Things we make with new AI at [sudosapiens.com](https://sudosapiens.com): skills for your AI assistant, and code you can use.
+
+## Hinglish dictation
+
+Speak Hinglish and get text in English letters, in the browser. The code, an example page and how to use it are in [hinglish/](hinglish).
+
+# Skills
 
 ## Postmark
 
@@ -30,4 +36,4 @@ See what it makes at [sudosapiens.com/skills](https://sudosapiens.com/skills).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except three files in `hinglish/`: [its README](hinglish/README.md#licences) lists them.

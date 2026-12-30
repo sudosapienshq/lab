@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Hinglish dictation</title>
+  <button disabled>Loading</button>
+  <p></p>
+  <script type="module">
+    const button = document.querySelector("button")
+    const text = document.querySelector("p")
+    const here = (file) => new URL(file, import.meta.url).href
+
+    const worker = new Worker("./worker.js", { type: "module" })
+    worker.postMessage({ type: "load", wasm: [here("./tinyasr-relaxed.wasm"), here("./tinyasr.wasm")] })
+    worker.onmessage = ({ data }) => {
+      if (data.type === "progress") button.textContent = `Downloading ${Math.round(data.part * 100)}%`
+      if (data.type === "live") text.textContent = data.text + data.draft
+      if (data.type === "done") text.textContent = data.text
+      if (data.type === "error") text.textContent = data.message
+      if (data.type === "ready" || data.type === "done") {
+        button.disabled = false
+        button.textContent = "Record"
+      }
+    }
+
+    let stop
+    button.onclick = async () => {
+      if (stop) return stop()
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } })
+      const audio = new AudioContext()
+      await audio.audioWorklet.addModule("./mic.js")
+      const mic = new AudioWorkletNode(audio, "mic")
+      worker.postMessage({ type: "start" })
+      mic.port.onmessage = ({ data: pcm }) => worker.postMessage({ type: "audio", pcm })
+      audio.createMediaStreamSource(stream).connect(mic)
+      button.textContent = "Stop"
+      stop = () => {
+        stop = undefined
+        stream.getTracks().forEach((track) => track.stop())
+        audio.close()
+        button.disabled = true
+        worker.postMessage({ type: "stop" })
+      }
+    }
+  </script>
+</html>
