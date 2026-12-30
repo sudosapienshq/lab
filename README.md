@@ -7,7 +7,7 @@ Skills for AI assistants, from [sudosapiens.com](https://sudosapiens.com).
 Makes vintage travel postcards of real places, in eight styles. Your assistant needs an image generation tool.
 
 ```sh
-npx skills add sudosapienshq/skills --skill postmark
+npx skills add sudosapienshq/lab --skill postmark
 ```
 
 Then ask: "Create a postcard of the Sun Temple in Konark in the Engraved Heritage style."
@@ -21,7 +21,7 @@ See what it makes at [sudosapiens.com/postcards](https://sudosapiens.com/postcar
 Turns a song into a short vertical film set in a tiny 3D world. It makes the film on your computer, so you need Python 3.10 or later and FFmpeg. The film has no music: add the song in Instagram.
 
 ```sh
-npx skills add sudosapienshq/skills --skill sceneweaver
+npx skills add sudosapienshq/lab --skill sceneweaver
 ```
 
 Then ask: "Make a silent night drive film on a turntable, 20 seconds long."
