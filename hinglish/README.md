@@ -37,7 +37,7 @@ The speech part is a Web Worker, `worker.js`. `worker.d.ts` lists the messages i
 
 ## How well it works
 
-- **Spelling:** on 2,500 words it had not seen, it matched a spelling a person used 74.9% of the time.
+- **Spelling:** on 2,500 words it had not seen, it matched a spelling a person used 75.1% of the time. English words in Hindi letters are harder: 47.7% of 304. It also writes "chaiye" for चाय, so don't let it order the tea.
 - **Speech:** in one minute of fast Hinglish stand-up, 122 words, tinyasr got 23 wrong. That was the model alone, without the four things above.
   [See what it and four bigger models wrote](https://sudosapiens.com/lab/hinglish-test).
 
@@ -49,11 +49,12 @@ That's one person for one minute, counted by hand, so test it with your own voic
 
 ## Change the spelling
 
-Don't edit `spelling.json` by hand. `train.py` makes it from two public datasets and says where to get them. `node --test` checks the result.
+Don't edit `spelling.json` by hand. `train.py` makes it from three public datasets and says where to get them. Google has archived one of them, Dakshina. It still downloads, and the newer dataset we tried in its place scored lower. `node --test` checks the result.
 
 ## Licences
 
 - Our code: [MIT](../LICENSE).
 - `tinyasr.wasm` and `tinyasr-relaxed.wasm`: [Apache 2.0](tinyasr-LICENSE.txt), from tinyasr. Its models have the same licence.
-- `spelling.json`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is learned from [Dakshina](https://github.com/google-research-datasets/dakshina) (Google, CC BY-SA 4.0) and
-  [PHINC](https://huggingface.co/datasets/LingoIITGN/PHINC) (Srivastava and Singh, CC BY 4.0). If you change it and share it, keep this licence and the credit.
+- `spelling.json`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is learned from [Dakshina](https://github.com/google-research-datasets/dakshina) (Google, CC BY-SA 4.0),
+  [PHINC](https://huggingface.co/datasets/LingoIITGN/PHINC) (Srivastava and Singh, CC BY 4.0) and
+  [Aksharantar](https://huggingface.co/datasets/ai4bharat/Aksharantar) (AI4Bharat, CC BY 4.0 and CC0). If you change it and share it, keep this licence and the credit.
