@@ -6,7 +6,7 @@ You say "bhai kahan hai, main aadhe ghante se wait kar raha hu", and that's what
 
 [Try it here](https://sudosapiens.com/haanbol).
 
-It runs in the browser. There's no server, no API key and no monthly bill, so your finance team will have to find something else to schedule a call about.
+It listens with [tinyASR](https://github.com/dkaraush/tinyasr), an open source speech model, and it runs in the browser. There's no server, no API key and no monthly bill, so your finance team will have to find something else to schedule a call about.
 
 ## Add it to your site
 
@@ -47,6 +47,8 @@ mic.addEventListener("haanbol", (event) => {
 ```js
 mic.words = { chaiye: "chai", rakes: "Rakesh" }
 ```
+
+In the Chrome extension, right-click the HaanBol button and choose **Options**. Tell it that "yar" is "yaar" once, and it stops arguing.
 
 **Match your colours.** Your designer will ask.
 
@@ -102,7 +104,7 @@ your voice → microphone.js → tinyASR → romanise.js → insert.js → the t
 | `src/insert.js` | Types the text like a person would |
 | `src/bubble.js` | The little note with your words |
 | `src/words.js` | Your own spellings |
-| `extension/` | The Chrome extension |
+| `extension/` | The Chrome extension, with its welcome page and settings |
 | `demo/` | Rahul, the manager and the chair |
 
 There are no dependencies. `npm test` runs the tests, and they need nothing either.

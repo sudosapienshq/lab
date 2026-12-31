@@ -20,9 +20,11 @@ How to use it:
 
 Your voice stays on your computer. The speech model downloads once (38 MB) and runs in your browser. There's no account, no ads and no tracking.
 
+Does it write "yar" when you want "yaar"? Add your spelling in the settings, and it uses it every time.
+
 It gets words wrong sometimes, so read before you send. Especially to your boss.
 
-HaanBol is free and open source: https://github.com/sudosapienshq/lab/tree/main/haanbol
+HaanBol listens with tinyASR, an open source speech model. HaanBol is free and open source too: https://github.com/sudosapienshq/lab/tree/main/haanbol
 
 ## Single purpose
 
@@ -42,5 +44,7 @@ Google asks about data that is only handled on the device too, so tick:
 
 - **Website content:** it reads the text before the cursor in the selected box.
 - **Personal communications:** people dictate messages with it.
+
+The spellings a person adds in the settings stay in the extension's own storage on the device. They need no permission.
 
 The three statements below the list are true of this code: it sells or transfers nothing, uses the data only to type, and has nothing to do with credit. Only the publisher can confirm them.

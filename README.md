@@ -7,7 +7,6 @@ I'm [Vivek](https://vivektiwari.com). I give new AI real jobs at [Sudo Sapiens](
 | [Postmark](#postmark) | A vintage postcard of any real place | An AI assistant that can make images |
 | [Sceneweaver](#sceneweaver) | A short film from a song, set in a tiny 3D world | An AI assistant, Python 3.10 or later, FFmpeg |
 | [HaanBol](#haanbol) | A Hinglish mic for any text box, on your site or on everyone else's | Two lines of HTML, or Chrome |
-| [Hinglish dictation](#hinglish-dictation) | Speech to text that spells Hinglish like you do in chat | A browser |
 
 Postmark and Sceneweaver are skills: folders of instructions your AI assistant reads when it needs them. You install one with a command in your terminal, which needs [Node.js](https://nodejs.org). They work with assistants that can use skills, such as Claude Code.
 
@@ -53,7 +52,7 @@ You can [watch these on the site](https://sudosapiens.com/skills#sceneweaver).
 
 ## HaanBol
 
-It puts a mic next to a text box. People talk in Hinglish, and it types in Hinglish. There's no server and no API key.
+It puts a mic next to a text box. People talk in Hinglish, and it types in Hinglish. It listens with [tinyASR](https://github.com/dkaraush/tinyasr), an open source speech model. There's no server and no API key.
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/gh/sudosapienshq/lab@main/haanbol/src/haanbol.js"></script>
@@ -62,13 +61,13 @@ It puts a mic next to a text box. People talk in Hinglish, and it types in Hingl
 
 It's also a Chrome extension, for the sites that haven't met it yet. [Read how to use both](haanbol).
 
-## Hinglish dictation
+### The speech part
 
-Say "kal shaam ko meeting hai" and a Hindi speech model will usually write "कल शाम को meeting है". This one writes "Kal shaam ko meeting hai". It runs in the browser, so your voice never leaves your device.
+Say "kal shaam ko meeting hai" and a Hindi speech model will usually write "कल शाम को meeting है". HaanBol writes "Kal shaam ko meeting hai". It runs in the browser, so your voice never leaves your device.
 
-[Try it](https://sudosapiens.com/dictate), or read [how to use the code](hinglish).
+[Write something with it](https://sudosapiens.com/dictate), or read [how to use the code](hinglish).
 
-We also gave it and four bigger models one minute of stand-up comedy, and [counted every word they got wrong](https://sudosapiens.com/lab/hinglish-test).
+We also gave tinyASR and four bigger models one minute of stand-up comedy, and [counted every word they got wrong](https://sudosapiens.com/lab/hinglish-test).
 
 ## Something broke?
 

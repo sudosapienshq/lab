@@ -55,12 +55,15 @@ export function load(onProgress) {
 }
 
 // Starts to listen, and returns what stops it and gives the text.
-export async function listen({ onWords, onEnd }) {
+export async function listen({ onWords, onEnd, onLevel }) {
   if (turn) throw new Error("Another mic is listening. Stop that one first.")
   turn = { onWords, onEnd }
   let close
   try {
-    close = await openMicrophone((pcm) => worker.postMessage({ type: "audio", pcm }, [pcm.buffer]), onEnd)
+    close = await openMicrophone((pcm) => {
+      onLevel?.(pcm.reduce((most, value) => Math.max(most, Math.abs(value)), 0))
+      worker.postMessage({ type: "audio", pcm }, [pcm.buffer])
+    }, onEnd)
   } catch (error) {
     turn = undefined
     throw error

@@ -40,8 +40,8 @@ test("it says how big the download is before it starts one", async () => {
 test("your spellings are used while you talk and at the end", async () => {
   const { talk, seen, typed, mic } = setUp({ hears: "Chaiye lao", words: () => ({ chaiye: "chai" }) })
   await talk.press()
-  mic().onWords("Chaiye", " lao")
-  assert.deepEqual(seen.at(-1), { state: "listening", words: "Chai", draft: " lao" })
+  mic().onWords("Chaiye", " lao chaiye")
+  assert.deepEqual(seen.at(-1), { state: "listening", words: "Chai", draft: " lao chai" })
   await talk.press()
   assert.deepEqual(typed, ["Chai lao"])
 })

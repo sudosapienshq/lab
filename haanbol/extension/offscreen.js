@@ -1,13 +1,14 @@
 // The hidden page with the microphone and the speech model, so one download serves every site.
 import * as ears from "../src/ears.js"
 import { createTalk } from "../src/talk.js"
+import { getSpellings } from "./spellings.js"
 
 const IDLE = 5 * 60_000 // then it closes and gives the memory back
 
 let tabId
 let sleep
 const send = (message) => chrome.runtime.sendMessage({ tabId, ...message })
-const talk = createTalk({ ears, show: (view) => send({ view }), write: (text) => send({ text }) })
+const talk = createTalk({ ears, show: (view) => send({ view }), write: (text) => send({ text }), words: getSpellings })
 
 // This page is hidden, so it can't ask for the microphone. The welcome page does that, and the download.
 async function ready() {

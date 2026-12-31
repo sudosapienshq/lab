@@ -1,8 +1,8 @@
 // The conversation behind every mic: press to talk, press again to stop. It knows nothing about pages, so the web component and the extension share it.
 import { applyWords } from "./words.js"
 
-// `ears` listens (ears.js). `show` draws { state, note, words, draft, part }. `write` puts the text somewhere, and says whether it could.
-export function createTalk({ ears, show, write, words = () => ({}) }) {
+// `onLevel` hears how loud you are, from 0 to 1. `ears` listens (ears.js). `show` draws { state, note, words, draft, part }. `write` puts the text somewhere, and says whether it could.
+export function createTalk({ ears, show, write, words = () => ({}), onLevel }) {
   let state = "idle" // or "busy", or "listening"
   let warned = false
   let stop
@@ -22,8 +22,9 @@ export function createTalk({ ears, show, write, words = () => ({}) }) {
     await ears.load((part) => show({ state, part, note: `Downloading: ${Math.round(part * 100)}%` }))
     if (!ready) return go("idle", { note: "Ready. Press again and talk." })
     stop = await ears.listen({
-      onWords: (text, draft) => state === "listening" && show({ state, words: applyWords(text, words()), draft }),
+      onWords: (text, draft) => state === "listening" && show({ state, words: applyWords(text, words()), draft: applyWords(draft, words()) }),
       onEnd: () => state === "listening" && press(),
+      onLevel,
     })
     go("listening", { note: "Listening. Press again to stop." })
   }

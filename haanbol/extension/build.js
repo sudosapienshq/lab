@@ -5,7 +5,8 @@ const lab = new URL("../../", import.meta.url)
 const dist = new URL("haanbol/dist/", lab)
 const files = [
   "haanbol/src",
-  ...["background.js", "icon.png", "offscreen.html", "offscreen.js", "welcome.css", "welcome.html"].map((file) => `haanbol/extension/${file}`),
+  "haanbol/demo/outfit.woff2",
+  ...["background.js", "icon.png", "offscreen.html", "offscreen.js", "pages.css", "settings.css", "settings.html", "settings.js", "spellings.js", "welcome.css", "welcome.html", "welcome.js"].map((file) => `haanbol/extension/${file}`),
   ...["engine.js", "mic.js", "models.js", "romanise.js", "spelling.json", "tinyasr-LICENSE.txt", "tinyasr-relaxed.wasm", "tinyasr.wasm", "worker.js"].map((file) => `hinglish/${file}`),
   "LICENSE",
 ]
