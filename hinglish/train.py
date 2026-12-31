@@ -6,8 +6,11 @@ Data:
 - PHINC (Srivastava and Singh, CC BY 4.0): Hinglish posts from social media, with an English translation. It has no Hindi letters, so it
   only says which of Dakshina's spellings people use in chat: "yeh", not "yah".
   https://huggingface.co/datasets/LingoIITGN/PHINC/resolve/main/PHINC.csv
+- Aksharantar (AI4Bharat, CC BY 4.0 and CC0): Hindi letters and English letters for 1.3 million words. We take only the English words, so
+  वीकेंड is "weekend", not "wikend".
+  https://huggingface.co/datasets/ai4bharat/Aksharantar/resolve/main/hin.zip
 
-Run: python3 train.py <folder>/dakshina_dataset_v1.0/hi <folder>/PHINC.csv
+Run: python3 train.py <folder>/dakshina_dataset_v1.0/hi <folder>/PHINC.csv <folder with the files from hin.zip>
 It prints the score on words, sentences and posts that it did not train on.
 """
 import collections
@@ -19,7 +22,7 @@ import re
 import sys
 import unicodedata
 
-HERE, CHAT = sys.argv[1:3]
+HERE, CHAT, ENGLISH = sys.argv[1:4]
 OUT = pathlib.Path(__file__).with_name("spelling.json")
 LONGEST = 4  # English letters for one Hindi letter
 # How many Hindi letters before and after a letter decide its spelling, from none to many.
@@ -71,6 +74,20 @@ def posts():
             if sum(word in translation for word in post) * 2 < len(post):  # the others are English already
                 (learn if i % 5 else test).update(post)
     return learn, test
+
+
+def english_words(*parts):
+    """English words in Hindi letters. A word is English if it comes twice or more in the English translations of the posts."""
+    with open(CHAT, encoding="utf8", errors="replace") as file:
+        english = collections.Counter(word for row in list(csv.reader(file))[1:] for word in re.findall("[a-z]+", row[1].lower()))
+    words = Counts()
+    for part in parts:
+        with open(f"{ENGLISH}/hin_{part}.json", encoding="utf8") as lines:
+            for entry in map(json.loads, lines):
+                hindi, latin = unicodedata.normalize("NFC", entry["native word"]), entry["english word"].lower()
+                if entry["source"] != "Dakshina" and len(latin) > 2 and english[latin] > 1:  # Dakshina is in there too
+                    words[hindi][latin] = 1
+    return words
 
 
 def usual(spellings):  # the others are mostly typing mistakes
@@ -194,11 +211,16 @@ formal = lexicon("train")
 for word, spellings in seen.items():
     formal[word].update(spellings)
 frequency = collections.Counter({word: sum(spellings.values()) for word, spellings in seen.items()})
+unseen_english = english_words("valid", "test")
+for word, spellings in english_words("train").items():
+    if word not in formal and word not in unseen_english:
+        formal[word] = spellings
+unseen_english = {word: spellings for word, spellings in unseen_english.items() if word not in formal}
 table = train(list(examples(as_in_chat(formal, frequency, chat))))
 with open(OUT, "w", encoding="utf8") as out:
     json.dump(table, out, ensure_ascii=False, separators=(",", ":"))
 print(f"{len(table)} entries in {OUT}")
-for name, words in ("new words", lexicon("test")), ("words of new sentences", unseen):
+for name, words in ("new words", lexicon("test")), ("new English words", unseen_english), ("words of new sentences", unseen):
     right = sum(spell(word, table) in spellings for word, spellings in words.items())
     print(f"{name}: {100 * right / len(words):.1f}% of {len(words)} spelled as a person spelled them")
 right = total = 0
