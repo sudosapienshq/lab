@@ -898,7 +898,6 @@ def scene(i, t, u, q):
             box(note, 0.117 * v, 0.313 * v, 0, 0.14 * v, 0.064 * v, 0.05, "ffce6c", 1.2)
     if i == 9:
         for j in range(-8, 9):
-            prog1 = smooth((u - 0.028 * abs(j)) * 2.6)
             B(
                 j * 0.45,
                 (
