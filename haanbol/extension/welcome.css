@@ -1,0 +1,50 @@
+:root {
+  background: #fdf8f0;
+  color: #1f1c18;
+  font: 1.125rem/1.55 system-ui, sans-serif;
+}
+body {
+  font: inherit; /* Chrome makes the text of extension pages smaller */
+}
+main {
+  max-width: 36rem;
+  margin: 12vh auto;
+  padding-inline: 1.25rem;
+}
+h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+h2 {
+  margin-top: 3rem;
+}
+.try {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+  border: 1px solid #e6dccb;
+  border-radius: 1rem;
+  background: #fffdf8;
+  padding: 1rem;
+}
+.try:focus-within {
+  outline: 2px solid #1f1c18;
+}
+textarea {
+  flex: 1;
+  min-height: 6rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+kbd {
+  border: 1px solid #1f1c18;
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  font: inherit;
+  font-size: 0.9em;
+}

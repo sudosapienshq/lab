@@ -5,12 +5,17 @@
   "type": "module",
   "license": "SEE LICENSE IN hinglish/README.md",
   "files": [
+    "haanbol/src",
     "hinglish"
   ],
   "exports": {
+    "./haanbol": "./haanbol/src/haanbol.js",
     "./hinglish/*": "./hinglish/*"
   },
   "scripts": {
-    "test": "node --test hinglish/"
+    "start": "npx serve .",
+    "build:extension": "node haanbol/extension/build.js",
+    "zip:extension": "npm run build:extension && cd haanbol/dist && zip -qrFS ../haanbol.zip .",
+    "test": "node --test \"{haanbol,hinglish}/**/*.test.js\""
   }
 }

@@ -6,6 +6,7 @@ I'm [Vivek](https://vivektiwari.com). I give new AI real jobs at [Sudo Sapiens](
 |---|---|---|
 | [Postmark](#postmark) | A vintage postcard of any real place | An AI assistant that can make images |
 | [Sceneweaver](#sceneweaver) | A short film from a song, set in a tiny 3D world | An AI assistant, Python 3.10 or later, FFmpeg |
+| [HaanBol](#haanbol) | A Hinglish mic for any text box, on your site or on everyone else's | Two lines of HTML, or Chrome |
 | [Hinglish dictation](#hinglish-dictation) | Speech to text that spells Hinglish like you do in chat | A browser |
 
 Postmark and Sceneweaver are skills: folders of instructions your AI assistant reads when it needs them. You install one with a command in your terminal, which needs [Node.js](https://nodejs.org). They work with assistants that can use skills, such as Claude Code.
@@ -49,6 +50,17 @@ Then ask your assistant:
 > Make a silent night drive film on a turntable, 20 seconds long.
 
 You can [watch these on the site](https://sudosapiens.com/skills#sceneweaver).
+
+## HaanBol
+
+It puts a mic next to a text box. People talk in Hinglish, and it types in Hinglish. There's no server and no API key.
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/sudosapienshq/lab@main/haanbol/src/haanbol.js"></script>
+<haan-bol for="message"></haan-bol>
+```
+
+It's also a Chrome extension, for the sites that haven't met it yet. [Read how to use both](haanbol).
 
 ## Hinglish dictation
 

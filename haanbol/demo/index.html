@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>HaanBol: a Hinglish mic for any text box</title>
+    <meta name="description" content="Add two lines to your site and people can talk to it in Hinglish. No server, no API key." />
+    <link rel="icon" href="../extension/icon.png" />
+    <link rel="stylesheet" href="demo.css" />
+    <script type="module" src="../src/haanbol.js"></script>
+    <script type="module" src="demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Your thumbs can rest now</h1>
+      <p>HaanBol is a mic for any text box. You talk in Hinglish, and it types in Hinglish. Try it on three apps we made up, with people you already know.</p>
+    </header>
+
+    <main>
+      <form class="chat" data-replies='["hmm", "haan bhai", "5 min me nikal raha hu", "kal pakka"]'>
+        <h2>Rahul</h2>
+        <p class="about">last seen ignoring you</p>
+        <ol aria-live="polite">
+          <li>bhai plan pakka hai na?</li>
+        </ol>
+        <div class="write">
+          <textarea id="chat" rows="2" lang="hi-Latn" aria-label="Message to Rahul" placeholder="Kahan hai bhai?" required></textarea>
+          <haan-bol for="chat"></haan-bol>
+        </div>
+        <button>Send</button>
+      </form>
+
+      <form class="leave" data-replies='["Noted. Please join one quick call before you go.", "Approved. Please keep your laptop with you.", "Is this a leave or a work from home?"]'>
+        <h2>Leave request</h2>
+        <p class="about">To: your manager, who has never taken one</p>
+        <ol aria-live="polite">
+          <li>Team, leaves are allowed. Please don't take them.</li>
+        </ol>
+        <div class="write">
+          <textarea id="leave" rows="4" lang="hi-Latn" aria-label="Reason for leave" placeholder="Sir, tabiyat thodi kharab hai, aur Goa ka flight sasta hai." required></textarea>
+          <haan-bol for="leave"></haan-bol>
+        </div>
+        <button>Beg politely</button>
+      </form>
+
+      <form class="review" data-replies='["Dear customer, sorry for the inconvenience. Kindly buy it again.", "Dear customer, the chair is fine. Kindly check your back."]'>
+        <h2>Office chair, ₹4,999</h2>
+        <p class="about"><span role="img" aria-label="1 star out of 5">★<s>★★★★</s></span> 1 out of 5, and that one is for the box</p>
+        <ol aria-live="polite">
+          <li>Seller: 100% original chair, sir. Sitting is optional.</li>
+        </ol>
+        <div class="write">
+          <textarea id="review" rows="4" lang="hi-Latn" aria-label="Your review" placeholder="Do din me hi ek pahiya resign kar gaya." required></textarea>
+          <haan-bol for="review"></haan-bol>
+        </div>
+        <button>Post review</button>
+      </form>
+    </main>
+
+    <section>
+      <h2>Put it on your site</h2>
+      <p>Two lines. The <code>for</code> is the id of your text box, like on a label.</p>
+      <pre><code>&lt;script type="module" src="https://cdn.jsdelivr.net/gh/sudosapienshq/lab@main/haanbol/src/haanbol.js"&gt;&lt;/script&gt;
+&lt;haan-bol for="message"&gt;&lt;/haan-bol&gt;</code></pre>
+      <p><a href="https://github.com/sudosapienshq/lab/tree/main/haanbol">Read the rest on GitHub</a>. Nothing you say or send here leaves your device. Rahul isn't real, which explains a lot.</p>
+    </section>
+  </body>
+</html>

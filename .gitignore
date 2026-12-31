@@ -1,4 +1,6 @@
 node_modules
+haanbol/dist/
+haanbol/haanbol.zip
 .DS_Store
 hinglish/recordings/
 __pycache__/
