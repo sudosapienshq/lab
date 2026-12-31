@@ -1,39 +1,67 @@
 # The lab
 
-Things we make with new AI at [sudosapiens.com](https://sudosapiens.com): skills for your AI assistant, and code you can use.
+I'm [Vivek](https://vivektiwari.com). I give new AI real jobs at [Sudo Sapiens](https://sudosapiens.com), and this is the code from the ones that worked. It's free to use.
 
-## Hinglish dictation
+| | What you get | What you need |
+|---|---|---|
+| [Postmark](#postmark) | A vintage postcard of any real place | An AI assistant that can make images |
+| [Sceneweaver](#sceneweaver) | A short film from a song, set in a tiny 3D world | An AI assistant, Python 3.10 or later, FFmpeg |
+| [Hinglish dictation](#hinglish-dictation) | Speech to text that spells Hinglish like you do in chat | A browser |
 
-Speak Hinglish and get text in English letters, in the browser. The code, an example page and how to use it are in [hinglish/](hinglish).
-
-# Skills
+Postmark and Sceneweaver are skills: folders of instructions your AI assistant reads when it needs them. You install one with a command in your terminal, which needs [Node.js](https://nodejs.org). They work with assistants that can use skills, such as Claude Code.
 
 ## Postmark
 
-Makes vintage travel postcards of real places, in eight styles. Your assistant needs an image generation tool.
+<p>
+  <a href="https://sudosapiens.com/postcards/santorini"><img src="https://sudosapiens.com/postcards/santorini-small.webp" width="32%" alt="Paper cut postcard of the blue domes in Santorini, Greece"></a>
+  <a href="https://sudosapiens.com/postcards/petra"><img src="https://sudosapiens.com/postcards/petra-small.webp" width="32%" alt="Vintage postcard of the Treasury in Petra, Jordan"></a>
+  <a href="https://sudosapiens.com/postcards/venice"><img src="https://sudosapiens.com/postcards/venice-small.webp" width="32%" alt="Vintage postcard of a gondola in Venice, Italy"></a>
+</p>
+
+It makes vintage travel postcards in [eight styles](skills/postmark/references/styles.md).
 
 ```sh
 npx skills add sudosapienshq/lab --skill postmark
 ```
 
-Then ask: "Create a postcard of the Sun Temple in Konark in the Engraved Heritage style."
+Then ask your assistant:
 
-Or try “Create a Paper Cut Overlay postcard of Oia, Santorini. Layer vintage photographic cutouts of the blue domes and the Aegean Sea. Hand-letter ‘Santorini, Greece’ in ivory on the water.”
+> Create a postcard of the Sun Temple in Konark in the Engraved Heritage style.
 
-See what it makes at [sudosapiens.com/postcards](https://sudosapiens.com/postcards).
+There are more [on the site](https://sudosapiens.com/postcards).
 
 ## Sceneweaver
 
-Turns a song into a short vertical film set in a tiny 3D world. It makes the film on your computer, so you need Python 3.10 or later and FFmpeg. The film has no music: add the song in Instagram.
+<p>
+  <a href="https://sudosapiens.com/skills#sceneweaver"><img src="https://sudosapiens.com/films/night-drive.webp" width="32%" alt="A tiny car drives along the groove of a record at night, with a city behind it"></a>
+  <a href="https://sudosapiens.com/skills#sceneweaver"><img src="https://sudosapiens.com/films/lantern.webp" width="32%" alt="A blocky girl in a red sari stands under a big paper lantern"></a>
+  <a href="https://sudosapiens.com/skills#sceneweaver"><img src="https://sudosapiens.com/films/sanctuary.webp" width="32%" alt="A small domed shrine in the middle of a record, inside golden arches"></a>
+</p>
+
+It turns a song into a vertical film and makes it on your computer. The film has no sound, so you add the song in Instagram.
 
 ```sh
 npx skills add sudosapienshq/lab --skill sceneweaver
 ```
 
-Then ask: "Make a silent night drive film on a turntable, 20 seconds long."
+Then ask your assistant:
 
-See what it makes at [sudosapiens.com/skills](https://sudosapiens.com/skills).
+> Make a silent night drive film on a turntable, 20 seconds long.
+
+You can [watch these on the site](https://sudosapiens.com/skills#sceneweaver).
+
+## Hinglish dictation
+
+Say "kal shaam ko meeting hai" and a Hindi speech model will usually write "कल शाम को meeting है". This one writes "Kal shaam ko meeting hai". It runs in the browser, so your voice never leaves your device.
+
+[Try it](https://sudosapiens.com/dictate), or read [how to use the code](hinglish).
+
+We also gave it and four bigger models one minute of stand-up comedy, and [counted every word they got wrong](https://sudosapiens.com/lab/hinglish-test).
+
+## Something broke?
+
+[Open an issue](https://github.com/sudosapienshq/lab/issues) with what you asked for and what you got.
 
 ## License
 
-[MIT](LICENSE), except three files in `hinglish/`: [its README](hinglish/README.md#licences) lists them.
+[MIT](LICENSE), except for three files in `hinglish/`. [Its README](hinglish/README.md#licences) lists them.
