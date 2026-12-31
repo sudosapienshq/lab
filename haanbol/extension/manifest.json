@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "HaanBol: Hinglish voice typing",
+  "short_name": "HaanBol",
+  "version": "0.1.1",
+  "description": "Speak Hinglish and it types in the text box you clicked. Your voice stays on your computer.",
+  "minimum_chrome_version": "119",
+  "permissions": ["activeTab", "offscreen", "scripting"],
+  "background": { "service_worker": "haanbol/extension/background.js", "type": "module" },
+  "action": { "default_title": "Talk in Hinglish" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+B" } } },
+  "icons": { "128": "haanbol/extension/icon.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" }
+}
