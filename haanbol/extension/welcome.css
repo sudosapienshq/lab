@@ -1,50 +1,262 @@
-:root {
-  background: #fdf8f0;
-  color: #1f1c18;
-  font: 1.125rem/1.55 system-ui, sans-serif;
+section,
+footer {
+  padding-inline: max(1.25rem, (100vw - 74rem) / 2);
 }
-body {
-  font: inherit; /* Chrome makes the text of extension pages smaller */
+
+/* The stage: what you say on the left, and the extension's icon, very large, as the mic. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  min-height: min(90svh, 54rem);
+  overflow: hidden;
+  background: var(--butter);
 }
-main {
-  max-width: 36rem;
-  margin: 12vh auto;
-  padding-inline: 1.25rem;
+.talk {
+  position: relative;
+  z-index: 1; /* the rings pass under the paper */
+  padding-block: 3rem;
 }
-h1 {
-  font-size: 3rem;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+.talk > p {
+  max-width: 34rem;
+  font-size: 1.25rem;
 }
-h2 {
-  margin-top: 3rem;
+.paper {
+  display: grid;
+  height: 11rem;
+  border-radius: 1.5rem;
+  background: var(--paper);
+  overflow: hidden;
 }
-.try {
-  display: flex;
-  align-items: end;
-  gap: 0.75rem;
-  border: 1px solid #e6dccb;
-  border-radius: 1rem;
-  background: #fffdf8;
-  padding: 1rem;
+.paper:focus-within {
+  outline: 3px solid var(--ink);
 }
-.try:focus-within {
-  outline: 2px solid #1f1c18;
+.paper > * {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 textarea {
-  flex: 1;
-  min-height: 6rem;
   border: 0;
   outline: 0;
   background: none;
-  color: inherit;
-  font: inherit;
   resize: none;
 }
+.live {
+  display: none;
+  flex-direction: column-reverse; /* the newest words stay in view */
+  justify-content: flex-end;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+#draft {
+  opacity: 0.6;
+}
+[data-state="listening"] textarea {
+  visibility: hidden;
+}
+[data-state="listening"] .live {
+  display: flex;
+}
+.talk > #status {
+  min-height: 3.1em;
+  margin-block: 1.25rem 0;
+  font-weight: 600;
+}
+
+.badge {
+  --level: 0;
+  --part: 0;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  width: min(100%, 25rem);
+  justify-self: center;
+}
+.badge i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--coral) var(--tint), var(--butter));
+  scale: calc(var(--size) + var(--level) * var(--reach));
+  transition: scale var(--lag) linear;
+  animation: open 900ms var(--out) backwards;
+}
+/* The far rings move more and answer later, so your voice travels outwards. */
+.badge i:nth-child(1) {
+  --size: 1.75;
+  --reach: 0.75;
+  --tint: 14%;
+  --lag: 420ms;
+}
+.badge i:nth-child(2) {
+  --size: 1.45;
+  --reach: 0.5;
+  --tint: 30%;
+  --lag: 260ms;
+}
+.badge i:nth-child(3) {
+  --size: 1.18;
+  --reach: 0.28;
+  --tint: 52%;
+  --lag: 120ms;
+}
+@keyframes open {
+  from {
+    scale: 0.9;
+  }
+}
+#mic {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--coral);
+  padding: 0;
+  touch-action: manipulation;
+  transition: scale 160ms var(--out);
+}
+#mic:active {
+  scale: 0.97;
+}
+#mic:focus-visible {
+  outline-width: 5px;
+}
+#mic svg {
+  display: block;
+  fill: var(--ink);
+}
+#mic text {
+  font: 800 25px Outfit;
+  text-anchor: middle;
+  transform-origin: 64px 64px;
+}
+#arc,
+.glyph path,
+.progress {
+  fill: none;
+}
+.glyph path,
+.progress {
+  stroke: var(--ink);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+.progress {
+  stroke-width: 4;
+  stroke-dasharray: 1 2; /* the long gap hides the line at 0% */
+  stroke-dashoffset: calc(1 - var(--part));
+  stroke-linecap: butt;
+  rotate: -90deg;
+  transform-origin: 64px 64px;
+  transition: stroke-dashoffset 200ms linear;
+}
+.stop,
+[data-state="listening"] .glyph {
+  display: none;
+}
+[data-state="listening"] .stop {
+  display: block;
+}
+[data-state="busy"] #mic {
+  cursor: progress;
+}
+[data-state="busy"] #mic text {
+  animation: orbit 5s linear infinite;
+}
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.next,
+.spell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}
 kbd {
-  border: 1px solid #1f1c18;
-  border-radius: 6px;
-  padding: 0.1em 0.4em;
-  font: inherit;
-  font-size: 0.9em;
+  display: grid;
+  place-items: end start;
+  box-sizing: border-box;
+  min-width: 9rem;
+  height: 9rem;
+  border: 2px solid var(--ink);
+  border-radius: 1.5rem;
+  background: var(--paper);
+  padding: 1rem 1.25rem;
+  font: 600 2rem/1 Outfit;
+}
+ol {
+  margin: 1.75rem 0;
+  padding-left: 1.4em;
+  font-size: 1.375rem;
+}
+li {
+  padding: 0.25rem 0 0.25rem 0.25rem;
+}
+li::marker {
+  font-weight: 700;
+}
+.spell {
+  background: var(--sky);
+}
+.pair {
+  margin: 0;
+  font-size: clamp(4rem, 10vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pair s {
+  display: block;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 0.09em;
+}
+.spell p:not(.pair) {
+  max-width: 30rem;
+  margin-block: 1.25rem 1.75rem;
+  font-size: 1.25rem;
+}
+footer {
+  padding-block: 2.5rem;
+}
+
+@media (width < 52rem) {
+  .stage,
+  .next,
+  .spell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .talk {
+    padding-bottom: 0;
+  }
+  .badge {
+    width: min(58vw, 18rem);
+    margin-block: 3.5rem 6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge i,
+  #mic text {
+    scale: var(--size, 1);
+    animation: none !important;
+  }
 }

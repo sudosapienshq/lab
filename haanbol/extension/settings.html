@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>HaanBol settings</title>
+    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="settings.css" />
+    <script type="module" src="settings.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Spell it your way</h1>
+      <p>When HaanBol writes a word one way and you write it another, add it here. It uses your spelling every time.</p>
+      <form>
+        <label>When it writes <input name="from" required maxlength="50" placeholder="yar" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
+        <label>Write this <input name="to" required maxlength="100" placeholder="yaar" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
+        <button class="button">Add</button>
+      </form>
+      <p role="status"></p>
+      <h2>Your words</h2>
+      <p class="empty">None yet.</p>
+      <ul></ul>
+      <p>Your list stays in this browser. To test it, <a href="welcome.html">say a word on the welcome page</a>.</p>
+    </main>
+  </body>
+</html>

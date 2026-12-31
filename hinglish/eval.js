@@ -1,4 +1,7 @@
-// How often it gets a word wrong in your voice, next to Apple's dictation on the same sentences. README.md says how to record them.
+// How often it gets a word wrong in your voice, next to Apple's dictation on the same sentences.
+// 1. Read each line of sentences.txt aloud. Save the recordings as recordings/1.m4a to 20.m4a, which git ignores.
+// 2. To compare with Apple, play them to Apple's dictation with the Hindi keyboard. Save what it writes as recordings/apple.txt, one line for each.
+// It is strict: a different spelling is a mistake, and so is a word you read differently from the script.
 // Run: node eval.js [folder]   (needs ffmpeg)
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
