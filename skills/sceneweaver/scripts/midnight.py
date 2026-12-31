@@ -221,7 +221,6 @@ ink = "0c0b18"
 rim = "44335a"
 pink = "ff2785"
 gold = "ffd596"
-violet = "8561ae"
 
 
 def cyl(x, y, z, w, h, q, e=0):
@@ -597,7 +596,6 @@ births = [
 
 def action(s, u):
     global data
-    grip = ease((s - 0.63) / 0.30) - ease((s - 3.07) / 0.45)
     lift = ease((s - 0.91) / 0.44) - ease((s - 2.46) / 0.54)
     swing = ease((s - 1.26) / 1.05)
     angle = 0.454 * (1 - swing) - 0.156 * u
