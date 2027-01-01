@@ -70,6 +70,6 @@ romanise("इन बच्चों के लिए हम पेड़ पा�
 
 - Our code: [MIT](../LICENSE).
 - `tinyasr.wasm` and `tinyasr-relaxed.wasm`: [Apache 2.0](tinyasr-LICENSE.txt), from tinyasr. Its models have the same licence.
-- `spelling.json`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is learned from [Dakshina](https://github.com/google-research-datasets/dakshina) (Google, CC BY-SA 4.0),
+- `spelling.js`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is learned from [Dakshina](https://github.com/google-research-datasets/dakshina) (Google, CC BY-SA 4.0),
   [PHINC](https://huggingface.co/datasets/LingoIITGN/PHINC) (Srivastava and Singh, CC BY 4.0) and
   [Aksharantar](https://huggingface.co/datasets/ai4bharat/Aksharantar) (AI4Bharat, CC BY 4.0 and CC0). If you change it and share it, keep this licence and the credit.

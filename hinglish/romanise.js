@@ -1,7 +1,7 @@
 // Hindi in English letters, the way people type it: "प्यार नहीं" becomes "pyar nahi", "स्विच" becomes "switch".
-// Nothing here is a rule or a word list. train.py learned spelling.json from thousands of words that people typed:
+// Nothing here is a rule or a word list. train.py learned spelling.js from thousands of words that people typed:
 // for a letter and the letters around it, the English letters they used.
-import spelling from "./spelling.json" with { type: "json" }
+import spelling from "./spelling.js" // not JSON: a worker in Safari can't import that
 
 const table = spelling
 const VIEWS = [

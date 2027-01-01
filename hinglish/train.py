@@ -1,4 +1,4 @@
-"""Learns how people spell Hindi in English letters, and writes spelling.json for romanise.js.
+"""Learns how people spell Hindi in English letters, and writes spelling.js for romanise.js.
 
 Data:
 - The Hindi part of Dakshina (Google, CC BY-SA 4.0): Hindi words and Wikipedia sentences that people typed in English letters.
@@ -23,7 +23,7 @@ import sys
 import unicodedata
 
 HERE, CHAT, ENGLISH = sys.argv[1:4]
-OUT = pathlib.Path(__file__).with_name("spelling.json")
+OUT = pathlib.Path(__file__).with_name("spelling.js")
 LONGEST = 4  # English letters for one Hindi letter
 # How many Hindi letters before and after a letter decide its spelling, from none to many.
 VIEWS = [(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (4, 4), (5, 5)]
@@ -218,7 +218,7 @@ for word, spellings in english_words("train").items():
 unseen_english = {word: spellings for word, spellings in unseen_english.items() if word not in formal}
 table = train(list(examples(as_in_chat(formal, frequency, chat))))
 with open(OUT, "w", encoding="utf8") as out:
-    json.dump(table, out, ensure_ascii=False, separators=(",", ":"))
+    out.write(f"export default {json.dumps(table, ensure_ascii=False, separators=(',', ':'))}\n")
 print(f"{len(table)} entries in {OUT}")
 for name, words in ("new words", lexicon("test")), ("new English words", unseen_english), ("words of new sentences", unseen):
     right = sum(spell(word, table) in spellings for word, spellings in words.items())
